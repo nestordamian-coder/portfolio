@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Damián Benítez — Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio de Damián Benítez: SEO, Google Ads, Facebook Ads, desarrollo web y proyectos de data/bots."
+    />
+    <link rel="stylesheet" href="./style.css?v=1" />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <a href="#home" class="logo"> Damián <span>Benítez</span> </a>
+
+      <i class="bx bx-menu" id="menu-icon"></i>
+
+      <nav class="navbar">
+        <a href="#home">Inicio</a>
+        <a href="#about">Sobre mí</a>
+        <a href="#services">Servicios</a>
+        <a href="#projects">Study Cases</a>
+        <a href="#contact">Contacto</a>
+      </nav>
+
+      <button class="gradient-btn">Hablemos</button>
+    </header>
+
+    <!-- Home -->
+    <section class="home" id="home">
+      <div class="home-content">
+        <h1>Hola, soy <span>Damián</span></h1>
+        <h3>Fullstack & Data <span>Developer</span></h3>
+        <p>
+          Experiencia en desarrollo web (WordPress, HTML, CSS, JS), Python para
+          análisis de datos y automatización, SEO, Google Ads y Facebook Ads.
+          Actualmente ampliando mis skills en data analysis y desarrollo de bots.
+        </p>
+
+        <div class="social-icons">
+          <a href="#"><i class="bx bxl-github"></i></a>
+          <a href="#"><i class="bx bxl-linkedin-square"></i></a>
+          <a href="#"><i class="bx bxl-instagram-alt"></i></a>
+          <a href="#"><i class="bx bxl-twitter"></i></a>
+        </div>
+
+        <div class="btn-group">
+          <a href="#contact" class="btn">Contratar</a>
+          <a href="#contact" class="btn">Contacto</a>
+        </div>
+      </div>
+
+      <div class="home-img">
+        <img src="img/perfil.png" alt="Foto de Damián Benítez" />
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+      <div class="about-img">
+        <img src="img/perfil.png" alt="Foto de Damián Benítez" />
+      </div>
+      <div class="about-content">
+        <h2>Sobre <span>Mí</span></h2>
+        <p>
+          Soy un apasionado del desarrollo y la analítica de datos. Combino
+          experiencia en marketing digital (SEO, Ads) con proyectos técnicos en
+          Python, APIs, visualización y desarrollo web. Mi objetivo es crecer
+          como Fullstack orientado a Data.
+        </p>
+        <a href="#projects" class="btn">Ver Proyectos</a>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+      <h2 class="heading">Servicios</h2>
+      <div class="services-container">
+        <div class="service-box">
+          <div class="service-info">
+            <i class="bx bxl-figma"></i>
+            <h4>UI / UX Design</h4>
+            <p>
+              Diseño de interfaces limpias y funcionales enfocadas en la
+              experiencia del usuario.
+            </p>
+          </div>
+        </div>
+        <div class="service-box">
+          <div class="service-info">
+            <i class="bx bx-code"></i>
+            <h4>Desarrollo Web</h4>
+            <p>
+              Creación de sitios y aplicaciones con HTML, CSS, JS, WordPress y
+              APIs integradas.
+            </p>
+          </div>
+        </div>
+        <div class="service-box">
+          <div class="service-info">
+            <i class="bx bx-analyse"></i>
+            <h4>Data & Automatización</h4>
+            <p>
+              Proyectos en Python para análisis de datos, trading bots y
+              visualizaciones.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects / Study Cases -->
+    <section class="projects" id="projects">
+      <h2 class="heading">Study Cases</h2>
+
+      <div class="projects-box">
+        <!-- Project 1 -->
+        <div class="project-card">
+          <img src="img/botManagerUI.png" alt="Frontend + API + Backend" />
+          <h3>Bot Manager UI</h3>
+          <p>
+            Panel modular en React + FastAPI para gestionar múltiples trading bots (DCA, Quemador, Reverso, etc.).
+    Incluye carga dinámica de monedas, logs en tiempo real tipo chat y control centralizado de bots.
+          </p>
+          <a class="btn" href="study-botmanager.html"
+            >Ver Study Case</a
+          >
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card">
+          <img src="img/project3.png" alt="Python Data Open Interest" />
+          <h3>Python Data — Open Interest</h3>
+          <p>
+            Script en Python que combina datos de precio, volumen y open
+            interest de Binance para detectar divergencias. Incluye gráficos con
+            Matplotlib y Pandas.
+          </p>
+          <a class="btn" href="study-openinterest.html"
+            >Ver Study Case</a
+          >
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card">
+          <img src="project5.png" alt="WordPress Site Empresa Local" />
+          <h3>WordPress Site — Empresa Local</h3>
+          <p>
+            Desarrollo de sitio en WordPress con Elementor orientado a
+            conversión. Optimización SEO básica, integración de contacto y
+            WhatsApp Business.
+          </p>
+          <a class="btn" href="study-wp1.html" target="_blank"
+            >Ver Study Case</a
+          >
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card">
+          <img src="project6.png" alt="WordPress Site Ecommerce" />
+          <h3>WordPress Site — E-commerce</h3>
+          <p>
+            Tienda online básica en WooCommerce para venta de productos.
+            Configuración de pasarela de pagos, categorías, fichas de producto y
+            métricas con GA4.
+          </p>
+          <a class="btn" href="study-wp2.html" target="_blank"
+            >Ver Study Case</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+      <h2 class="heading">Contacto</h2>
+      <form>
+        <div class="input-group">
+          <div class="input-box">
+            <input type="text" placeholder="Nombre completo" />
+            <input type="email" placeholder="Email" />
+          </div>
+          <div class="input-box">
+            <input type="number" placeholder="Teléfono" />
+            <input type="text" placeholder="Asunto" />
+          </div>
+        </div>
+        <div class="input-group-2">
+          <textarea placeholder="Tu mensaje" cols="30" rows="10"></textarea>
+          <input type="submit" value="Enviar" class="btn" />
+        </div>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="social-icons">
+        <a href="#"><i class="bx bxl-github"></i></a>
+        <a href="#"><i class="bx bxl-linkedin-square"></i></a>
+        <a href="#"><i class="bx bxl-instagram-alt"></i></a>
+        <a href="#"><i class="bx bxl-twitter"></i></a>
+      </div>
+      <ul class="list">
+        <li><a href="#services">Servicios</a></li>
+        <li><a href="#about">Sobre mí</a></li>
+        <li><a href="#projects">Proyectos</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+      <p class="copyright">© Damián Benítez | Todos los derechos reservados</p>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

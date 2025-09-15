@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Study Case — Bot Manager UI</title>
+
+  <!-- Reusa los estilos del portfolio -->
+  <link rel="stylesheet" href="./style.css?v=1" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet"/>
+
+  <!-- Ajustes SOLO para esta página (compacto y sin espacios gigantes) -->
+  <style>
+    /* —— Layout base del case —— */
+    .case-hero{display:flex;align-items:center;justify-content:space-between;gap:6rem;}
+    .case-hero h1{font-size:5.2rem;line-height:1.1;margin:0 0 1.6rem;}
+    .case-meta{font-size:1.9rem;color:#bbb;margin-top:.4rem}
+    .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+    .case-card{background:var(--bg-color);border:2px solid var(--main-color);border-radius:2rem;padding:2rem;box-shadow:0 0 8px var(--main-color)}
+    .case-card h3{font-size:3rem;margin:0 0 .8rem}
+    .case-card p,.case-card li{font-size:2rem;line-height:1.75}
+    .badge{display:inline-block;font-size:1.2rem;padding:.4rem .9rem;border:1px solid var(--main-color);border-radius:999px;margin-right:.6rem;color:#fff;opacity:.9}
+    .gallery{display:grid;grid-template-columns:1fr;gap:1.6rem}
+    .gallery img{width:100%;height:auto;border-radius:1.2rem;box-shadow:0 0 18px rgba(234,88,12,.45)}
+    .note{font-size:1.5rem;color:#aaa;margin-top:.4rem}
+    .back{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.6rem}
+    .back i{font-size:2rem}
+
+    /* —— Compactar TODAS las secciones de los case (sin tocar el home) —— */
+    .case-page section{padding:2rem 12% !important;min-height:auto !important;margin:0 !important}
+    .case-page .heading{font-size:4.6rem;margin:1.2rem 0 1.6rem !important;line-height:1.15}
+    .case-page .case-grid{gap:1.6rem !important}
+    .case-page .gallery{margin:1.2rem 0 !important}
+    .case-page section:empty{display:none !important;padding:0 !important;margin:0 !important;height:0 !important}
+    .case-page .case-hero{padding:3rem 12% 2rem !important}
+
+    @media (max-width:1024px){
+      .case-hero{flex-direction:column;text-align:center;gap:2rem}
+      .case-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:768px){
+      .case-page section{padding:1.2rem 8% !important}
+      .case-hero h1{font-size:4.4rem}
+      .case-card h3{font-size:2.6rem}
+      .case-card p,.case-card li{font-size:1.8rem}
+      .case-page .heading{font-size:4rem;margin:1rem 0 1.2rem !important}
+    }
+  </style>
+
+  <!-- SEO JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"TechArticle",
+    "headline":"Bot Manager UI: panel de control modular para trading bots",
+    "author":{"@type":"Person","name":"Damián Benítez"},
+    "keywords":"Trading Bots, Bot Manager, React, FastAPI, Python, Binance Futures, UI",
+    "about":"Interfaz en React + FastAPI para gestionar múltiples trading bots, carga de monedas, señales y logs en tiempo real.",
+    "datePublished":"2025-09-15"
+  }
+  </script>
+</head>
+<body class="case-page">
+  <!-- Header igual al home -->
+  <header class="header">
+    <a href="./index.html#home" class="logo"> Damián <span>Benítez</span> </a>
+    <i class="bx bx-menu" id="menu-icon"></i>
+    <nav class="navbar">
+      <a href="./index.html#home">Inicio</a>
+      <a href="./index.html#about">Sobre mí</a>
+      <a href="./index.html#services">Servicios</a>
+      <a href="./index.html#projects">Study Cases</a>
+      <a href="./index.html#contact">Contacto</a>
+    </nav>
+    <a class="gradient-btn" href="./index.html#contact">Hablemos</a>
+  </header>
+
+  <!-- Hero -->
+  <section class="case-hero">
+    <div>
+      <h1>Bot Manager UI<br><span>Gestión modular de trading bots</span></h1>
+      <p class="case-meta">
+        React · FastAPI · Python · Binance Futures (hedge mode) · Modular UI · API REST
+      </p>
+      <div class="btn-group" style="margin-top:1.2rem">
+        <a href="#resultados" class="btn">Ver resultados</a>
+        <a href="#galeria" class="btn" style="background:black; color:var(--main-color); border:2px solid var(--main-color);">Ver interfaz</a>
+      </div>
+      <div style="margin-top:1.2rem">
+        <span class="badge">UI React</span>
+        <span class="badge">API FastAPI</span>
+        <span class="badge">Multi-bots</span>
+        <span class="badge">Logs en vivo</span>
+      </div>
+    </div>
+    <div class="home-img">
+      <!-- reutilizamos el estilo circular del home -->
+      <img src="img/perfil.png" alt="Bot Manager UI" />
+    </div>
+  </section>
+
+  <!-- Resumen -->
+  <section>
+    <div class="case-grid">
+      <div class="case-card">
+        <h3>Objetivo</h3>
+        <p>
+          Diseñar un panel de control <b>intuitivo y modular</b> que permita cargar monedas,
+          monitorear señales y activar diferentes bots traders (DCA, Quemador, Reverso, etc.)
+          desde una sola interfaz unificada.
+        </p>
+      </div>
+      <div class="case-card">
+        <h3>Stack tecnológico</h3>
+        <ul>
+          <li><b>Frontend:</b> React + Tailwind CSS</li>
+          <li><b>Backend:</b> FastAPI (Python)</li>
+          <li><b>Exchanges:</b> Binance Futures API</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proceso -->
+  <section>
+    <h2 class="heading">Proceso</h2>
+    <div class="case-grid">
+      <div class="case-card">
+        <h3>Estructura modular</h3>
+        <ul>
+          <li>Componentes reutilizables para monedas, panel de señales y estado de bots.</li>
+          <li>Router API para activar/desactivar bots y publicar logs.</li>
+        </ul>
+      </div>
+      <div class="case-card">
+        <h3>Integración con Exchange</h3>
+        <ul>
+          <li>Conexión con Binance Futures (hedge mode) vía API.</li>
+          <li>Validación de órdenes y manejo de errores controlados.</li>
+        </ul>
+      </div>
+      <div class="case-card">
+        <h3>UX & UI</h3>
+        <p>
+          Carga dinámica de monedas, botones de acción rápidos, y <b>logs tipo chat</b> en tiempo real
+          para seguimiento de eventos del bot.
+        </p>
+      </div>
+      <div class="case-card">
+        <h3>Extensibilidad</h3>
+        <p>Arquitectura preparada para sumar nuevos bots e indicadores sin romper la UI.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resultados -->
+  <section id="resultados">
+    <h2 class="heading">Resultados &amp; Funcionalidades</h2>
+    <div class="case-grid">
+      <div class="case-card">
+        <h3>Resultados</h3>
+        <ul>
+          <li>UI modular que integra múltiples bots y señales en un solo panel.</li>
+          <li>Gestión en tiempo real de monedas, estados y logs.</li>
+          <li>Interfaz responsive con actualización en vivo.</li>
+        </ul>
+      </div>
+      <div class="case-card">
+        <h3>Funcionalidades</h3>
+        <ul>
+          <li>Agregar/eliminar monedas dinámicamente.</li>
+          <li>Logs tipo “chatbox” para seguimiento detallado.</li>
+          <li>Activación de distintos bots (DCA, Quemador, Reverso…).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="btn-group" style="margin-top:1.2rem">
+      <a class="btn" href="#galeria">Ver interfaz</a>
+      <a class="btn" href="./index.html#projects">Volver a Study Cases</a>
+    </div>
+  </section>
+
+  <!-- Galería -->
+  <section id="galeria">
+    <h2 class="heading">Vista de la Interfaz</h2>
+    <div class="gallery">
+      <figure class="case-card">
+        <img src="img/botManagerUI.png" alt="Bot Manager UI — Panel principal"/>
+        <figcaption class="note">Bot Manager UI — Panel principal con carga de monedas y logs en tiempo real.</figcaption>
+      </figure>
+    </div>
+
+    <a href="./index.html#projects" class="back btn">
+      <i class="bx bx-left-arrow-alt"></i> Volver a Study Cases
+    </a>
+  </section>
+
+  <!-- Footer coherente -->
+  <footer class="footer">
+    <div class="social-icons">
+      <a href="#"><i class="bx bxl-github"></i></a>
+      <a href="#"><i class="bx bxl-linkedin-square"></i></a>
+      <a href="#"><i class="bx bxl-instagram-alt"></i></a>
+      <a href="#"><i class="bx bxl-twitter"></i></a>
+    </div>
+    <ul class="list">
+      <li><a href="./index.html#services">Servicios</a></li>
+      <li><a href="./index.html#about">Sobre mí</a></li>
+      <li><a href="./index.html#projects">Study Cases</a></li>
+      <li><a href="./index.html#contact">Contacto</a></li>
+    </ul>
+    <p class="copyright">© Damián Benítez</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
